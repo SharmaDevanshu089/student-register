@@ -1306,7 +1306,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "student-register"
+name = "student-registration"
 version = "0.1.0"
 dependencies = [
  "anchor-lang",

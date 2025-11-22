@@ -6,7 +6,7 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-student_register = "26t42EvQPE6f9XWf3kv1rZFkzw9fWKw2VGFDVXDJ5DNc"
+student_registration = "8V7Q6jL7oSoAfbFsV6S5pN16mGNLKpWqmc69QRtzfXuz"
 
 [registry]
 url = "https://api.apr.dev"
