@@ -2,6 +2,7 @@ use anchor_lang::prelude::*;
 
 declare_id!("8V7Q6jL7oSoAfbFsV6S5pN16mGNLKpWqmc69QRtzfXuz");
 
+// ---------- CONTEXTS ----------
 #[derive(Accounts)]
 pub struct CreateStudent<'info> {
     #[account(
@@ -17,6 +18,15 @@ pub struct CreateStudent<'info> {
     pub system_program: Program<'info, System>,
 }
 
+#[derive(Accounts)]
+pub struct AddMark<'info> {
+    #[account(mut)]
+    pub student: Account<'info, Student>,
+
+    pub signer: Signer<'info>,
+}
+
+// ---------- ACCOUNT ----------
 #[account]
 pub struct Student {
     pub name: String,
@@ -25,6 +35,15 @@ pub struct Student {
     pub marks_count: u8,
     pub average: u16,
 }
+
+// ---------- ERRORS ----------
+#[error_code]
+pub enum CustomError {
+    #[msg("Index out of range")]
+    IndexOutOfRange,
+}
+
+// ---------- PROGRAM ----------
 #[program]
 pub mod student_registration {
 
@@ -38,6 +57,21 @@ pub mod student_registration {
         student.marks = [0; 10];
         student.marks_count = 0;
         student.average = 0;
+
+        Ok(())
+    }
+
+    pub fn add_mark(ctx: Context<AddMark>, idx: u8, mark: u16) -> Result<()> {
+        let student = &mut ctx.accounts.student;
+
+        require!(idx < 10, CustomError::IndexOutOfRange);
+
+        let i = idx as usize;
+        student.marks[i] = mark;
+
+        if idx >= student.marks_count {
+            student.marks_count = idx + 1;
+        }
 
         Ok(())
     }
