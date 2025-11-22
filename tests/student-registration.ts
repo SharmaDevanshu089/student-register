@@ -20,6 +20,18 @@ describe("student-registration", () => {
     const data = await program.account.student.fetch(student.publicKey);
     console.log("Student after creation:", data);
   });
+it("computes average", async () => {
+  await program.methods
+    .computeAverage()
+    .accounts({
+      student: student.publicKey,
+      signer: provider.wallet.publicKey,
+    })
+    .rpc();
+
+  const data = await program.account.student.fetch(student.publicKey);
+  console.log("Average:", data.average);
+});
 
   it("adds marks", async () => {
     await program.methods

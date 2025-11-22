@@ -75,4 +75,22 @@ pub mod student_registration {
 
         Ok(())
     }
+    pub fn compute_average(ctx: Context<AddMark>) -> Result<()> {
+        let student = &mut ctx.accounts.student;
+
+        let count = student.marks_count as usize;
+        if count == 0 {
+            student.average = 0;
+            return Ok(());
+        }
+
+        let mut sum: u32 = 0;
+        for i in 0..count {
+            sum += student.marks[i] as u32;
+        }
+
+        student.average = (sum / count as u32) as u16;
+
+        Ok(())
+    }
 }
